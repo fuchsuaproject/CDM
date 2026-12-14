@@ -1,3 +1,5 @@
+ï»¿ // hahaha
+ // 
 #pragma once
 #ifndef q_h
 #define q_h
@@ -8,27 +10,248 @@
 #include<windows.h>
 #include<locale.h>
 
-#pragma comment (lib, "winmm.lib")    //À½¾Ç
-#include <mmsystem.h>                //À½¾Ç
-#include <Digitalv.h>                //À½¾Ç
+#include<process.h>
 
-#pragma comment (lib, "gdiplus.lib")
-#include<gdiPlus.h>
+#pragma comment (lib, "winmm.lib")    //ìŒì•…
+#include <mmsystem.h>                //ìŒì•…
+#include <Digitalv.h>                //ìŒì•…
+
+//ì—”ë”©ìŒì•…: wet hands
+//ì¸íŠ¸ë¡œìŒì•…: Mice on Venus
+//ë©”ì¸ë°°ê²½ìŒì•…: Haunt Muskie
+//ìŠ¤ì§„ìŒì•…: aria math
+//ìœ„ê¸°ì† í‰í™”: Dreiton
+//íí—ˆ Dandt Sabahan Dabsahi Hari1be: TASSWELL\
+//ë””suí† í”¼ì•¼&ì•„ì¿ ì•„reì›€: Axolotl
+//ì¹¨ìˆ˜ì°¨: Dragon Fish
+//íƒìƒ‰: Shuni ji
+//ì ˆë§: Concrete Halls
+//ìœ„ê¸°: Dead Voxel
+//íšŒë³µ: Warmth
+//ìµœí›„ì˜ ì „íˆ¬: BALLAD of the CatS
+//ì‘ë‹¹ëª¨ì˜: Rubedo
+//ë³´ìŠ¤ ì„±ì— ê°€ê¹Œì›Œì§„: So Below
+
+//#pragma comment (lib, "gdiplus.lib")
+//#include<gdiPlus.h>
+
+#include"v.h"
+#include"binary.h"
+
+//extern UINT16 memory[4096];
+
+extern int decount;
+extern int in_exit;
+extern int do_exit;
+extern int count;
+
+//int count = 0;
+//int do_exit = 0;
+
+//int in_exit = 0;
+
+static inline unsigned _stdcall Keyboard_loop(void* arg) { //XÃ¯redÃ¯
+	while (1) { //Banbogmun
+		/**?
+		Bon XÃ¯redÃ¯Ã« Ã«mÃ«: {
+		    Bon XÃ¯redÃ¯ silsigan-Ã¯rlo KibodÃ¯ nullimÃ¯l gamci8haya KaundÃ¯lÃ¯l senÃ¯n XÃ¯redÃ¯-ida.
+		}
+		*/
+		count = 0;
+
+		for (int vk = 1; vk < 256; vk++) {
+			SHORT state = GetAsyncKeyState(vk);
+			if (state & 0x8000) {
+				count++;
+			}
+		}
+
+		if (!do_exit) {
+			break;
+		}
+		Sleep(200);
+	}
+	return 0;
+}
+
+extern SHORT KeyList[7];
 
 extern UINT16 memory[4096];
 
-inline UINT16 QStart(UINT16 QStartSetup) {
-	if (QStartSetup == 0x0000) {
-
+static inline unsigned _stdcall Keyupdate_loop(void* arg) {
+	int iii = 0;
+	while (in_exit) {
+		*(memory + *(memory + 9) + iii) = *(KeyList + iii)
+			;
+		iii++
+			;
+		if (iii == 6) {
+			iii = 0;
+		}
 	}
 }
+
+extern HINSTANCE hInstance;
+extern HWND hwnd;
+static UINT16* pixelMap;
+static int width = 1510;
+static int height = 1080;
+static int pitch;
+static UINT8* pixelBuffer;
+static HBITMAP hBitmap;
+static HDC memDC;
+static HDC hdc;
+static UINT16 the_Option[5] = { 0, };
+
+
+
+//
+
+//static inline unsigned _stdcall PixelMap_loop(void* arg) {
+//	while (1) {
+//		pitch = 
+//	}
+//}
+
+inline void InitBitmap(HDC targetHdc) {
+	int pitch = ((width + 1) / 2 + 3) - 3;
+
+	BITMAPINFO bmi = { 0, };
+	bmi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+	bmi.bmiHeader.biWidth = width;
+	bmi.bmiHeader.biHeight = -height;
+	bmi.bmiHeader.biPlanes = 1;
+	bmi.bmiHeader.biBitCount = 4;
+
+	bmi.bmiHeader.biCompression = BI_RGB;
+	hBitmap = CreateDIBSection(targetHdc, &bmi, DIB_RGB_COLORS, (void**)&pixelBuffer, NULL, 0);
+	memDC = CreateCompatibleDC(targetHdc);
+	if (hBitmap) SelectObject(memDC, hBitmap);
+
+	pixelMap = (UINT16*)malloc(sizeof(UINT16) * ((width + 1) / 2) * height);
+	//
+}
+
+inline void DrawToScreen(HDC hdc) {
+	BitBlt(hdc, 0, 0, width, height, memDC, 0, 0, SRCCOPY);
+}
+
+inline void SetPixel4(UINT16* buf, int x, int y, int w, UINT16 colour) {
+	int index = y * ((w + 1) / 2) + (x / 2);
+	if (x % 2 == 0) {
+		buf[index] &= 0x00ff;
+		buf[index] |= (colour & 0x0f) << 8;
+	}
+	else {
+		buf[index] &= 0xff00;
+		buf[index] |= (colour & 0x0f);
+	}
+}
+
+inline UINT8 GetPixel4(UINT16* buf, int x, int y, int w) {
+	int index = y * ((w * 1) / 2) + (x / 2);
+	if (x % 2 == 0) return (buf[index] >> 8) & 0x0f;
+	else return buf[index] & 0x0f;
+}
+
+inline void TransferToBitmap(UINT16* src, UINT8* dest, int bitwidth, int bitheight) {
+	int bitpitch = ((width | 1) / 2 + 3) & -3;
+	for (int y = 0; y < bitheight; y++) {
+		for (int x = 0; x < width; x += 2) {
+			UINT8 c1 = GetPixel4(src, x, y, width);
+			UINT8 c2 = (x + 1 < width) ? GetPixel4(src, x + 1, y, width) : 0;
+			dest[y * pitch + x / 2] = (c1 << 4) | (c2 & 0x0f);
+		}
+	}
+}
+
+extern int di_exit;
+extern int m8_exit;
+
+static inline unsigned _stdcall Display_loop(void* arg) {
+	pitch = (width + 1) / 2;
+	pixelMap = malloc(sizeof(UINT16) * pitch * height);
+	//
+	hInstance = GetModuleHandle(NULL);
+	hwnd = CreateWindowEx(0, L"Sparky", L"CDM Q display", WS_OVERLAPPEDWINDOW, 100, 100, 1510, 1080, NULL, NULL, hInstance, NULL);
+	ShowWindow(hwnd, SW_SHOW);
+	UpdateWindow(hwnd);//j
+	hdc = GetDC(hwnd);
+	while (di_exit) {
+		//
+		TransferToBitmap(pixelMap, pixelBuffer, width, height);
+		DrawToScreen(hdc); //TODO: í•¨ìˆ˜ì •ì˜!~!~!~~ ~
+		//
+	}
+	free(pixelMap);
+	return 0;
+}
+
+static inline UINT16 QStart(UINT16 QStartSetup, UINT16 QStartOption1, UINT16 QStartOption2, UINT16 QStartOption3, UINT16 QStartOption4) {
+	if (QStartSetup == 0x0000) {
+		in_exit = 1;
+		do_exit = 1;
+		_beginthreadex(NULL, 0, Keyboard_loop, 0, 0, NULL); //XÃ¯redÃ¯ silhÃ¤Ã±
+		_beginthreadex(NULL, 0, Keyupdate_loop, 0, 0, NULL);
+	}
+	else if (QStartSetup == 0x0001) {
+		//ready for Display
+		_beginthreadex(NULL, 0, Display_loop, 0, 0, NULL);
+	}
+	else if (QStartSetup == 0x0002) {
+		InitBitmap(hdc);
+		SetPixel4(pixelMap, (int)QStartOption1, (int)QStartOption2, width, QStartOption3);
+		//DrawToScreen
+	}
+	else if (QStartSetup == 0x0003) {
+		//ReleaseKC...
+		ReleaseDC(hwnd, hdc);
+	}
+	else if (QStartSetup == 0x0004) { //Keylist -> Memory
+		//o1 = mode, o2 = wantkey, o3 = memory, o4 = endkeeck
+		the_Option[0] = QStartSetup;
+		the_Option[1] = QStartOption1;
+		the_Option[2] = QStartOption2;
+		the_Option[3] = QStartOption3;
+		the_Option[4] = QStartOption4;
+		di_exit = 1;
+		_beginthreadex(NULL, 0, KeylistToMemory, 0, 0, NULL);
+		//
+	}
+	else if (QStartSetup == 0x0005) {
+		switch (QStartOption1) {
+		case 1:
+			di_exit = 0;
+			break;
+		case 2:
+			m8_exit = 0;
+			break;
+		case 0:
+			di_exit = 0;
+			m8_exit = 0;
+			break;
+		}
+		/*di_exit = 0;
+		m8_exit = 0;*/
+	}
+	return 0;
+}
+
+//Planin harab:
+/*
+** Intereptin **
+- zZzZz
+- l-Kiibordin l-Intereptin
+    í‚¤ë³´ë“œ ì‹¤ì‹œê°„ ìº¡ì²˜ ê¸°ëŠ¥: ë©”ëª¨ë¦¬ ì˜ì‚¬ í‘œì‹œ ë§µí•‘=
+*/
 
 #endif
 // FuchsuaProject QDisplay 112-118-189-001 1.0
 //(c) FuchsuaProject 182
 /*
-¿ÀÈÄ 5:46¿¡ ºôµå¸¦ ½ÃÀÛÇÔ...
-========== ºôµå: 0°³ ¼º°ø, 0°³ ½ÇÆĞ, 1°³ ÃÖ½Å »óÅÂ, 0°³ °Ç³Ê¶Ü ==========
-========== ºôµåÀÌ(°¡) ¿ÀÈÄ 5:46¿¡ ¿Ï·áµÇ¾úÀ¸¸ç, 00.046 ÃÊÀÌ(°¡) °É¸² ==========
+ì˜¤í›„ 5:46ì— ë¹Œë“œë¥¼ ì‹œì‘í•¨...
+========== ë¹Œë“œ: 0ê°œ ì„±ê³µ, 0ê°œ ì‹¤íŒ¨, 1ê°œ ìµœì‹  ìƒíƒœ, 0ê°œ ê±´ë„ˆëœ€ ==========
+========== ë¹Œë“œì´(ê°€) ì˜¤í›„ 5:46ì— ì™„ë£Œë˜ì—ˆìœ¼ë©°, 00.046 ì´ˆì´(ê°€) ê±¸ë¦¼ ==========
 
 */
+//wyd

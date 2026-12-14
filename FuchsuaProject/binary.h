@@ -1,49 +1,53 @@
-/*
- ################
- # STACKÀÇ ¿¹Á¦ #
- ################
- ¦¦ ###############################################
- ¦¢ # 1 # // {                                    #
- ¦¢ # 2 #	½ºÅÃ »ç¿ë¿¡ ´ëÇÑ ¿¹Á¦                 #
- ¦¢ # 3 #	ÇöÀç ½ºÅÃÀº ´ÙÀ½°ú °°ÀÌ ºñ¾îÀÖ½À´Ï´Ù. #
- ¦¢ # 4 # }                                       #
- ¦¢ #                                             #
- ¦¢ ###############################################
- ¦¢ 
- ¦¦ #########
- ¦¢ #       #
- ¦¢ # #   # #
- ¦¢ # #   # #
- ¦¢ # #   # #
- ¦¢ # #   # #
- ¦¢ # #   # #
- ¦¢ # ##### #
- ¦¢ #       #
- ¦¢ #########
- ¦¢ 
- ¦¦ #############################################
- ¦¢ # 1 # // {                                  #
- ¦¢ # 2 #	¿©±â¿¡¼­ ½ºÅÃ¿¡ 2¸¦ Çª½¬ÇÏ°Ú½À´Ï´Ù. #
- ¦¢ # 3 # }                                     #
- ¦¢ # 4 $                                       #
- ¦¢ # 5 # PUSH 1 2                              #
- ¦¢ #                                           #
- ¦¢ #############################################
- ¦¢ 
- ¦¦ #########
-    #       #
-	# #   # #
-	# #   # #
-	# #   # #
-	# ##### #
-	# # 2 # #
-	# ##### #
-	#       #
-	#########
-*/
+ï»¿// Created by Fuchsua on 2022-10-13 22:23:28.
 #pragma once
 #ifndef binary_hh
 #define binary_hh
+
+// NKBì— ëŒ€í•œ ê¸°ë³¸ì ì¸ ì„¤ëª…
+
+// NKBëŠ” "Neo Kompiler Bahasa"ì˜ ì•½ìë¡œ, Fuchsua í”„ë¡œì íŠ¸ì—ì„œ ê°œë°œí•œ
+// í•¨ìˆ˜í˜• í”„ë¡œê·¸ë˜ë° ì–¸ì–´ì…ë‹ˆë‹¤. NKBëŠ” ê°„ê²°í•˜ê³  íš¨ìœ¨ì ì¸ ë¬¸ë²•ì„ ì œê³µí•˜ì—¬
+// ê°œë°œìê°€ ë³µì¡í•œ ì•Œê³ ë¦¬ì¦˜ê³¼ ë¡œì§ì„ ì‰½ê²Œ êµ¬í˜„í•  ìˆ˜ ìˆë„ë¡ ì„¤ê³„ë˜ì—ˆìŠµë‹ˆë‹¤.
+
+// NKBì˜ ì£¼ìš” íŠ¹ì§•ì€ ë‹¤ìŒê³¼ ê°™ìŠµë‹ˆë‹¤:
+// 1. í•¨ìˆ˜í˜• í”„ë¡œê·¸ë˜ë°: NKBëŠ” í•¨ìˆ˜í˜• í”„ë¡œê·¸ë˜ë° íŒ¨ëŸ¬ë‹¤ì„ì„ ë”°ë¥´ë©°,
+//	ê³ ì°¨ í•¨ìˆ˜, ìµëª… í•¨ìˆ˜, ì¬ê·€ ë“±ì„ ì§€ì›í•©ë‹ˆë‹¤.
+// 2. ê°„ê²°í•œ ë¬¸ë²•: NKBëŠ” ì§ê´€ì ì´ê³  ê°„ê²°í•œ ë¬¸ë²•ì„ ì œê³µí•˜ì—¬,
+//	ê°œë°œìê°€ ë¹ ë¥´ê²Œ ì½”ë“œë¥¼ ì‘ì„±í•  ìˆ˜ ìˆë„ë¡ ë•ìŠµë‹ˆë‹¤.
+// 3. ê°•ë ¥í•œ íƒ€ì… ì‹œìŠ¤í…œ: NKBëŠ” ì •ì  íƒ€ì… ì‹œìŠ¤í…œì„ ì±„íƒí•˜ì—¬,
+//	ì»´íŒŒì¼ íƒ€ì„ì— íƒ€ì… ì˜¤ë¥˜ë¥¼ ê²€ì¶œí•  ìˆ˜ ìˆìŠµë‹ˆë‹¤.
+// 4. í™•ì¥ì„±: NKBëŠ” ë‹¤ì–‘í•œ ë¼ì´ë¸ŒëŸ¬ë¦¬ì™€ ëª¨ë“ˆì„ ì§€ì›í•˜ì—¬,
+//	ê°œë°œìê°€ í•„ìš”ì— ë”°ë¼ ê¸°ëŠ¥ì„ í™•ì¥í•  ìˆ˜ ìˆìŠµë‹ˆë‹¤.
+// 5. ì ì€ ì»´íŒŒì¼ëŸ¬ ì˜µì…˜: NKBëŠ” ì½”ë“œ ë‚´ë¶€ì—ì„œ ì˜µì…˜ì„ ì„¤ì •í•  ìˆ˜ ìˆì–´,
+//	ì»´íŒŒì¼ëŸ¬ ì˜µì…˜ì„ ìµœì†Œí™”í•©ë‹ˆë‹¤.
+
+/* ì˜ˆì œ(Hello world + arg printing) */
+// export bin/exemple/a
+// import lib/std/std
+// Public Class Main {
+//     Public Naneged void main(Class arg) {
+//         print("Hello world"%+arg.str[1]);
+//     }
+// }
+
+// NKB Compile
+// NKBëŠ” ì†ŒìŠ¤ ì½”ë“œë¥¼ íŒŒì‹±í•˜ì—¬ ì¤‘ê°„ í‘œí˜„(IR)ìœ¼ë¡œ ë³€í™˜í•œ í›„,
+// ê¸°ê³„ì–´ë¡œ ì»´íŒŒì¼í•©ë‹ˆë‹¤. NKB ì»´íŒŒì¼ëŸ¬ëŠ” ìµœì í™”ëœ ì½”ë“œë¥¼ ìƒì„±í•˜ì—¬,
+// íš¨ìœ¨ì ì¸ ì‹¤í–‰ì„ ë³´ì¥í•©ë‹ˆë‹¤.
+
+// NKB Windowsë¡œ ì“°ì—¬ì§„ ì–´í”Œë¦¬ì¼€ì´ì…˜ ì„¤ì¹˜ ê³¼ì •
+// 1. NKB íŒ¨í‚¤ì§€ íŒŒì¼ì„ ë‹¤ìš´ë¡œë“œí•œë‹¤. (ì˜ˆ: nkb_package.np)
+// 2. íŒ¨í‚¤ì§€ íŒŒì¼ì„ CDM ì…¸ì—ì„œ ì„¤ì¹˜ ëª…ë ¹ì–´ë¥¼ ì‚¬ìš©í•˜ì—¬ ì„¤ì¹˜í•œë‹¤.
+//   ì˜ˆ: install nkb_package.np
+// 3. ì„¤ì¹˜ê°€ ì™„ë£Œë˜ë©´, NKB ì–´í”Œë¦¬ì¼€ì´ì…˜ì„ ì‹¤í–‰í•  ìˆ˜ ìˆë‹¤.
+
+// Q: ê·¸ëŸ¬ë©´ ì„¤ì¹˜ëœ íŒ¨í‚¤ì§€ëŠ” ì–´ë””ì— ì €ì¥ë˜ë‚˜ìš”?
+// A: ê¸°ë³¸ì ìœ¼ë¡œ C:\CDM\NKB\windows.npë‚˜ ì‚¬ìš©ìê°€ ì§€ì •í•œ ê²½ë¡œì— ì €ì¥ë©ë‹ˆë‹¤.
+// Q: ì„¤ì¹˜ëœ íŒ¨í‚¤ì§€ë¥¼ ì œê±°í•˜ë ¤ë©´ ì–´ë–»ê²Œ í•˜ë‚˜ìš”?
+// A: CDM ì…¸ì—ì„œ ì œê±° ëª…ë ¹ì–´ë¥¼ ì‚¬ìš©í•˜ì—¬ íŒ¨í‚¤ì§€ë¥¼ ì œê±°í•  ìˆ˜ ìˆìŠµë‹ˆë‹¤.
+//   ì˜ˆ: uninstall nkb_package.np
+
+// ìì„¸í•œ ë‚´ìš©ì€ Fuchsua í”„ë¡œì íŠ¸ì˜ ê³µì‹ ë¬¸ì„œë¥¼ ì°¸ê³ í•˜ì‹œê¸° ë°”ëë‹ˆë‹¤.
 
 #include"version.h"
 
@@ -71,9 +75,13 @@
 //#include"v.h"
 
 //
-#pragma comment (lib, "winmm.lib")    //À½¾Ç
-#include <mmsystem.h>                //À½¾Ç
-#include <Digitalv.h>                //À½¾Ç
+#pragma comment (lib, "winmm.lib")    //ìŒì•…
+#include <mmsystem.h>                //ìŒì•…
+#include <Digitalv.h>                //ìŒì•…
+
+//#include"q.h"
+#include"v.h"
+#include<malloc.h>
 
 #endif
 
@@ -93,24 +101,24 @@
 #define FIE ;
 #define start {
 #define theEnd }
-#define lineQ ¦£
-#define lineE ¦¤
-#define lineZ ¦¦
-#define lineC ¦¥
-#define lineW ¦¡
-#define lineA ¦¢
+#define lineQ â”Œ
+#define lineE â”
+#define lineZ â””
+#define lineC â”˜
+#define lineW â”€
+#define lineA â”‚
 #define lineD lineA
 #define lineX lineW
-#define lineAW ¦§
-#define lineWA ¦¨
-#define lineDW ¦©
-#define linwWD ¦ª
-#define jesusCrist ¦«
+#define lineAW â”œ
+#define lineWA â”¬
+#define lineDW â”¤
+#define linwWD â”´
+#define jesusCrist â”¼
 //#define ssang "
 #define line2 f(x) fputc('#x')
 //fputc(a, stdout)
 
-// ¦¡¦¢¦£¦¤¦¥¦¦¦§¦¨¦©¦ª¦«
+// â”€â”‚â”Œâ”â”˜â””â”œâ”¬â”¤â”´â”¼
 #endif
 
 #ifndef seoneon
@@ -167,639 +175,113 @@ inline void setcursortype(CURSOR_TYPE c) {
 
 #ifndef NO_BINARY
 #define NO_BINARY
-#ifdef q_io
-#if q_io == 0
-#define print(n) wprintf(L"%s", n)
-#define input(n) fgetws(n, 256, stdin);size_t len = wcslen(str);if(len > 0 && str[len - 1] == L'\n'){str[len - 1] = L'\0'}
-#elif q_io == 1
-#define print(n) q_output(n)
-#define input(n) q_input(n)
-#include<q_io.h>
-#else
-#error q_io´Â 0°ú 1ÀÔ´Ï´Ù.
-#endif
-#else
-#define q_io 0
-#endif
 
-//ÀÌ À§´Â ¾Ë¾Æ¼­ ºĞ¼®ÇÏ½Ã°í
-//ÀÌ ¾Æ·¡´Â ¸¹ÀÌ ¼öÁ¤ÇÏ´Â °÷ÀÔ´Ï´Ù.
 
-static UINT16 memory[4096] = { 0, }; //º» ÇÁ·Î±×·¥ÀÇ ¸Ş¸ğ¸®ÀÔ´Ï´Ù.
-static UINT16 DK = 0x0000; //data keeck
-static UINT16 AK = 0x0000; //adress keeck
-static UINT16 SK = 0x0000; //status keeck
-static UINT16 IK = 0x0000; //instruction keeck
-static UINT16 PC = 0x0000; //program counter
+char** compiler_option;
 
-inline UINT16 memory_mgr(UINT16 _number) {
-	UINT16 number = _number;
-	if (number < 0x1000) {
-		return number;
-	}
-	else if (number < 0x2000) {
-		return memory[number - 0x1000];
-	}
-	else {
-		switch (number) {
-		case 0x2000:
-			return DK;
-		case 0x2001:
-			return AK;
-		case 0x2002:
-			return SK;
-		case 0x2003:
-			return IK;
-		case 0x2004:
-			return PC;
+inline unsigned char cdmb_Memory(char Register1, char Register2, char Register3, char Register4);
+
+extern char* option;
+inline unsigned char cdmb_Main(char* a) {
+	// NKB ì»´íŒŒì¼ëŸ¬ ë©”ì¸ í•¨ìˆ˜
+	// ì»´íŒŒì¼ëŸ¬	ì´ˆê¸°í™”
+	cdmb_Memory(0x00, 0x00, 0x00, 0x00);
+	// ì˜µì…˜ íŒŒì‹± ì‹œì‘
+	// ì˜µì…˜ ì˜ˆì‹œ: "directory=src/com/example/example;output=bin/;type=package"
+	// ì˜µì…˜ ì¢…ë¥˜
+	// 1. directory: ì†ŒìŠ¤ ì½”ë“œ ë””ë ‰í† ë¦¬ ì§€ì •
+	// 2. output: ì¶œë ¥ ë””ë ‰í† ë¦¬ ì§€ì •
+	// 3. type: ì»´íŒŒì¼ íƒ€ì… ì§€ì • (ì˜ˆ: executable, library, package)
+	// 4. optimize: ìµœì í™” ë ˆë²¨ ì§€ì • (ì˜ˆ: none, basic, full)
+	// 5. debug: ë””ë²„ê·¸ ì •ë³´ í¬í•¨ ì—¬ë¶€ (ì˜ˆ: true, false)
+
+	// ì„¸ë¯¸í´ë¡ (;)ì„ ê¸°ì¤€ìœ¼ë¡œ ì˜µì…˜ ë¶„ë¦¬ ë° ì¤‘ë³µ ì œê±°
+	int i = 0;
+	while (1) { // ì„¸ë¯¸í´ë¡ (;) ê°œìˆ˜ ì„¸ì–´ë³´ê¸°
+		if (a[i] == ';') {
+			i++;
+			continue;
 		}
-		//
-	}
-	return 0x0000;
-}
-
-inline UINT16* memory_mgrP(UINT16 number) {
-	//if (number < 0x1000) {
-	//	return number;
-	//}
-	//if (number >= 0x1000) {
-	//	return &memory[number - 0x1000];
-	//}
-	//else {
-	//	switch (number) {
-	//	case 0x2000:
-	//		return &DK;
-	//	case 0x2001:
-	//		return &AK;
-	//	case 0x2002:
-	//		return &SK;
-	//	case 0x2003:
-	//		return &IK;
-	//	case 0x2004:
-	//		return &PC;
-	//	}
-	//	//
-	//}
-	return number;
-}
-
-//º» ÇÁ·Î±×·¥ÀÇ ±âº» ½ºÅÃÀÇ Ä«¿îÆ®ÀÔ´Ï´Ù.
-/*
-E[2-4]Àº(´Â) º» ÇÁ·Î±×·¥ÀÇ memory¿¡¼­ °¡Àå Áß¿äÇÑ °ø°£ÀÔ´Ï´Ù.. ÀÌ º¯¼ö´Â ½ºÅÃ¿¡ °ªÀÌ ¸î°³°¡ ½×¿©ÀÖ´ÂÁö ³ªÅ¸³À´Ï´Ù.
-
- #######################
- # STACKÀÌ(°¡) ¹»±î¿ä? #
- #######################
-
-  stackÀº ÈÄÀÔ¼±ÃâÀ» ÇÏ´Â ÇÏ³ªÀÇ ÀúÀå°ø°£ÀÔ´Ï´Ù. ¾Æ·¡ÀÇ ±×¸²À» º¸½ÃÁÒ.
-
-  #   #
-  #####
-  # 1 #
-  #####
-  # 2 #
-  #####
-
-  stack¿¡ 2, 1 ¼ø¼­·Î ³Ö¾ú½À´Ï´Ù. ½º,ÅÃÀº ¸¶Áö¸·¿¡ ³ÖÀº °ª¸¸ Á¢±ÙÇÒ ¼ö ÀÖ½À´Ï´Ù.
-*/
-
-/*
- ###################
- # memoryÀÇ ¿¹¾àµµ #
- ###################
- #
- ###################################################################################
- # 0: ¿©±â´Â Á¦ÀÏ Ã³À½¿¡ ÀÖ´Â ¸Ş¸ğ¸® À§Ä¡ÀÌ¸ç, ¿©±â¿¡¼­ ÀúÀåµÈ°ªÀº À§Ä¡Á¤º¸ÀÔ´Ï´Ù. #
- #    ÇØ´çÀ§Ä¡·Î Á¡ÇÁÇÏ°í ±× À§Ä¡¿¡¼­ ½ºÅ©¸³Æ®¸¦ ½ÇÇàÇÕ´Ï´Ù.                       #
- ###################################################################################
- # 1: ÀÌ °÷Àº ½ºÅ©¸³Æ® ½ÇÇàµµÁß ¿À·ù°¡ ³ª¸é ¿À·ùÄÚµå¸¦ ¹İÈ¯ÇÕ´Ï´Ù.                 #
- ###################################################################################
- # 2-4: ½ºÅÃÀÇ Ä«¿îÆ®ÀÔ´Ï´Ù.                                                       #
- ###################################################################################
- # 5-7: ½ÇÁ¦ ÄÄÇ»ÅÍÀÇ µğ½ºÅ©¸¦ ÀĞ°í windows°¡ Çã¶ôÇÏ´Â ÇÑ ¼öÁ¤ÇÕ´Ï´Ù.                #
- ###################################################################################
- # 8-10: CDMÀÇ °¡»ó µğ½ºÅ©¸¦ ÀĞ°í ¼öÁ¤ÇÕ´Ï´Ù.                                         #
- ###################################################################################
- # 16-271: ÀÌ °÷Àº ÇÁ·Î±×¶÷À» ½ÇÇàÇÑÈÄ Á¦ÀÏ ¸ÕÀú ½ÇÇàÇÏ´Â °÷ÀÔ´Ï´Ù.                #
- ###################################################################################
- # 272-2431: ÀÌ °÷Àº Ãâ·Â¹öÆÛ ÀÔ´Ï´Ù.                                              #
- ###################################################################################
- # 2432: ÀÌ °÷Àº Ä¿¼­ÀÇ À§Ä¡ÀÔ´Ï´Ù.                                                #
- ###################################################################################
- # 2433-2868: Ã¹ ¹øÂ° ½ºÅÃÀÇ ÀúÀåÀÔ´Ï´Ù.                                           #
- ###################################################################################
- # 2869-2944: µÎ ¹øÂ° ½ºÅÃÀÇ ÀúÀåÀÔ´Ï´Ù.                                           #
- ###################################################################################
- # 2945-3200: ¼¼ ¹øÂ° ½ºÅÃÀÇ ÀúÀåÀÔ´Ï´Ù.                                           #
- ###################################################################################
-
- * ÁÖÀÇ!!! {
-	1. 3201 ºÎÅÏ ÀÚÀ²°ø°£ÀÔ´Ï´Ù.
- }
-
- ¿ä¾Æ´Ï»Ç»Ç ÀÌ¸§ ¹ÚÁ¦
-*/
-
-// ¿ä¾Æ´Ï »Ç»Ç, ¿ä¾Æ´Ï »Ç»Ç, ¿ä¾Æ´Ï »Ç»Ç, ¿ä¾Æ´Ï »Ç»Ç, ¿ä¾Æ´Ï »Ç»Ç, ¿ä¾Æ´Ï »Ç»Ç, ¿ä¾Æ´Ï »Ç»Ç
-
-/*¿ä¾Æ´Ï »Ç»Ç, 
-¿ä¾Æ´Ï »Ç»Ç, 
-¿ä¾Æ´Ï »Ç»Ç, 
-¿ä¾Æ´Ï »Ç»Ç,¿ä¾Æ´Ï »Ç»Ç, 
-¿ä¾Æ´Ï »Ç»Ç,¿ä¾Æ´Ï »Ç»Ç, 
-¿ä¾Æ´Ï »Ç»Ç,¿ä¾Æ´Ï »Ç»Ç, ¿ä¾Æ´Ï »Ç»Ç, 
-
-¿ä¾Æ´Ï »Ç»Ç,
-¿ä¾Æ´Ï »Ç»Ç,
-¿ä¾Æ´Ï »Ç»Ç,
-
-¿ä¾Æ´Ï »Ç»Ç,
-¿ä¾Æ´Ï »Ç»Ç,
-¿ä¾Æ´Ï »Ç»Ç,
-¿ä¾Æ´Ï »Ç»Ç,
-¿ä¾Æ´Ï »Ç»Ç,
-¿ä¾Æ´Ï »Ç»Ç,
-¿ä¾Æ´Ï »Ç»Ç,
-¿ä¾Æ´Ï »Ç»Ç, ¿ä¾Æ´Ï »Ç»Ç, ¿ä¾Æ´Ï »Ç»Ç, ¿ä¾Æ´Ï »Ç»Ç, ¿ä¾Æ´Ï »Ç»Ç*/
-
-//typedef (inline UINT16) ebikawa;
-typedef volatile UINT16 v16;
-typedef volatile UINT16* v19;
-
-inline UINT16 cdmb_Main(); //cdmb¸¦ '½ÇÇà'ÀÌ¶ó´Â°Å¸¦ °¡´ÉÇÏ°Ô ÇØÁÖ´Â cdmb ±× ÀÚÃ¼ 
-inline UINT16 cdmb_Memory(); // cdmb¿¡¼­ ¸®Æ²¿£µğ¾ğ ±â¹İÀ¸·Î Ã³À½ ½ÇÇàÇÒ ÄÚµå¸¦ ºÒ·¯¿ÍÁÖ´Â °÷
-//
-inline UINT16 cdmb_Parsing(); // Ä¿¸ÇµåÀÇ ¸Ş¸ğ¸® Æ÷ÀÎÅÍ °ªÀ» µµ¿ÍÁÜ
-inline UINT16 cdmb_Command(UINT16* dPoint); // Ä¿¸ÇµåÀÇ ¸ŞÀÎ ½ÇÇà ÇÔ¼ö
-
-//¿©±â¼­ ºÎÅÍ´Â ¼±¾ğÀÌ ¾Æ´Ñ Á¤ÀÇ¿¡¼­ ÁÖ¼®À» ´Ş°Ú½À´Ï´Ù.
-inline UINT16 cdmb_Push(UINT16 hPoint, UINT16* hCount, UINT16 _16bit);
-inline UINT16 cdmb_Error(UINT16 rErrorCodes);
-inline UINT16 cdmb_Pop(UINT16 pPoint, UINT16* pCount);
-inline UINT16 cdmb_Safe(UINT16 ePoint, UINT16 eCount, UINT16 ePushTheMemory);
-inline UINT16 cdmb_Load(UINT16 dPoint, UINT16* dCount, UINT16 dLoadTheMemory);
-inline UINT16 cdmb_Add(UINT16 dStack1, v19 dCount1, UINT16 dStack2, v19 dCount2, UINT16 dPushStack, UINT16* dPushCount);
-inline UINT16 cdmb_Sub(UINT16 dStack1, v19 dCount1, UINT16 dStack2, v19 dCount2, UINT16 dPushStack, UINT16* dPushCount);
-inline UINT16 cdmb_Mul(UINT16 dStack1, v19 dCount1, UINT16 dStack2, v19 dCount2, UINT16 dPushStack, UINT16* dPushCount);
-inline UINT16 cdmb_Div(UINT16 dStack1, v19 dCount1, UINT16 dStack2, v19 dCount2, UINT16 dPushStack, UINT16* dPushCount);
-
-inline UINT16 cdmb_Main() {
-	if(q_io == 0) //q_io¶õ
-		/*
-		##########################################################################
-		# q_io ¶óÀÌºê·¯¸®´Â cdmÀÇ ±âº» ³»Àå ¶óÀÌºê·¯¸®ÀÔ´Ï´Ù. ÀÚ¼¼È÷ ¾Ë¾Æº¸¼¼¿ä. #
-		# https://                                                               #
-		##########################################################################D
-		*/
-	{
-		
-	}
-	setlocale(LC_ALL, "");
-	UINT16 cdmmb_t_1 = cdmb_Memory(); //ÄÚµå¸¦ ¸Ş¸ğ¸®¿¡ ºÒ·¯¿À±â
-	if (cdmmb_t_1 == 0x41) { //ºÒ·¯¿Ã ¼ö ¾øÀ¸¸é Á¾·á
-		return 0x41;
-	}
-	else { // ºÒ·¯¿ÔÀ¸¸é ÄÚµå°¡ Á¾·áµÉ¶§±îÁö ¹İº¹
-		cdmb_Parsing();
-	}
-	return 0;
-}
-
-inline UINT16 cdmb_Memory() {
-	FILE* cdm_t_WFILE1 = _wfopen(L"StartMemory", L"rb, ccs=UTF-16LE"); // ¸®Æ²¿£µğ¾ğ ±â¹İÀ¸·Î UTF-16 ÆÄÀÏÀ» ºÒ·¯¿À±â
-	if (!cdm_t_WFILE1) {
-		return 0x41; // ºÒ·¯¿ÀÁö ¸øÇÏ¸é Á¾·á
-	}
-	fread(memory + 16, sizeof(UINT16), 256, cdm_t_WFILE1); // #E[16]ºÎÅÍ ÃµÃµÈ÷ ¸Ş¸ğ¸®¸¦ ºÒ·¯¿À4±â
-	return 0x00;
-}
-static UINT16 cdmb_CommandFuncReturnen = 0x0; //ÄÚµå Á¾·á°ª º¯¼ö ¼±¾ğ ¹× Á¤ÀÇ
-inline UINT16 cdmb_Parsing() { // ÄÚµå ¹İº¹½ÇÇà ÇÔ¼ö
-	UINT16 cdm_t_MEMORYPOINTER = 0; // ¸Ş¸ğ¸® Æ÷ÀÎÅÍ À§Ä¡ TODO: Á¤ÀÇ °ªÀ» 0->0x0010
-	memory[0] = 0x0010;
-	cdm_t_MEMORYPOINTER = memory[cdm_t_MEMORYPOINTER]; // ¸Ş¸ğ¸® ÀÌµ¿
-	while(1)//¹İº¹
-	{
-		cdmb_CommandFuncReturnen = cdmb_Command(&cdm_t_MEMORYPOINTER); // ÄÚµå ÇÑÁÙ¾¿ ½ÇÇà
-		//
-		if (cdmb_CommandFuncReturnen != 0) { // ÄÚµå¿¡¼­ 0ÀÌ ¾Æ´Ñ°ÍÀ» ¹İÈ¯ÇÏ¸é Á¾·á
+		else if (a[i] == '\0') {
 			break;
 		}
-		HMODULE hmodule = INVALID_HANDLE_VALUE;
-		WIN32_FIND_DATA win32f = { 0, };
-		FILE* linky = NULL;
-		if ((memory[5] & 0x0f00) == 0x0100) {
-			if ((memory[5] & 0x000f) == 1) { // ÆÄÀÏ °Ë»ö
-				hmodule = FindFirstFile((memory + *(memory + 6)), &win32f);
-				wcscpy((memory + *(memory + 7)), win32f.cFileName); //TODO: ÀÌ°Å ³ªÁß¿¡ µû·Î ¸í·É¾î·Î »¬°ÅÀÓ
-			}
-			else if ((memory[5] & 0x003f) == 2) { // ÆÄÀÏ °Ë»ö
-				FindNextFile(hmodule, &win32f);//dsdsdsd (memory + *(memory + 6))
-				//s
-				//
-				wcscpy((memory + *(memory + 7)), win32f.cFileName);
-				//wcscpy((memory + *(memory + 7) + 1), (wchar_t)win32f.dwFileAttributes);
-				*(memory + *(memory + 7) + 1) = (UINT16)win32f.dwFileAttributes;
-			}
-			else if ((memory[5] & 0x003f) == 3) { // µğ·ºÅä¸® Á¦ÀÛ
-				CreateDirectory((memory + *(memory + 6)), NULL);
-			}
-			else if ((memory[5] & 0x003f) == 4) { // ÆÄÀÏ ¿­±â
-				linky = _wfopen((memory + *(memory + 6)), (memory + *(memory + 7)));
-			}
-			else if ((memory[5] & 0x003f) == 5) { // ÆÄÀÏ ´İ±â
-				fclose(linky);
-			}
-			else if ((memory[5] & 0x003f) == 6) { // µğ·ºÅÍ¸® ´İ±â
-				FindClose(hmodule);
-			}
-			else if ((memory[5] & 0x003f) == 7) { // ÆÄÀÏ Æ÷ÀÎÅÍ
-				int seekmem = 0;
-				seekmem = (int)memory[7] & 0xffff;
-				switch (memory[6]) {
-				case 1:
-					fseek(linky, SEEK_SET, seekmem * 2);
-					break;
-				case 2:
-					fseek(linky, SEEK_CUR, seekmem * 2);
-					break;
-				case 3:
-					fseek(linky, SEEK_END, seekmem * 2);
-					break;
-				default:
-					//
-					break;
-				}
-			}
-			else if ((memory[5] & 0x003f) == 8) { // ¾ò±â
-				*(memory + *(memory + 6)) = fgetwc(linky);
-				fseek(linky, SEEK_CUR, -2);
-			}
-			else if ((memory[5] & 0x003f) == 9) { // Àû±â
-				//*()
-				fputwc(memory[6], linky);
-				fseek(linky, SEEK_CUR, -2);
-			}//]//P}
-			else if ((memory[5] & 0x003f) == 10) {
-				RemoveDirectory((memory + *(memory + 6)));
-			}
-			else if ((memory[5] & 0x003f) == 11) {
-				DeleteFileW((memory + *(memory + 6)));
-			}
-			else if ((memory[5] & 0x003f) == 12) {
-				MoveFile((memory + *(memory + 6)), (memory + *(memory + 7)));
-			}
-			else if ((memory[5] & 0x003f) == 13) {
-				CopyFile((memory + *(memory + 6)), (memory + *(memory + 6)), FALSE); //TODO: ³ªÁß¿¡ 1.0 ÁîÀ½¿¡´Â ÀÌ°Å ¹Ù²Ü°ÅÀÓ
-			}
-			else if ((memory[5] & 0x003f) == 14) {
-				if (win32f.dwFileAttributes & FILE_ATTRIBUTE_ARCHIVE) {
-					*(memory + *(memory + 6)) = !(win32f.dwFileAttributes & FILE_ATTRIBUTE_ARCHIVE);
-				}
-				else {
-					*(memory + *(memory + 6)) = !(win32f.dwFileAttributes & FILE_ATTRIBUTE_ARCHIVE);
-				}
-			}
-			memory[5] = memory[5] & 0x003f;
-			if ((memory[8] & 0x0f00) == 0x0100) {
-				FILE* disko = NULL;
-				if ((memory[8] & 0x003f) == 1) {
-					//opendisk((memory + 9), disko);
-					disko = _wfopen((memory + 9), L"wb, ccs=UTF-16LE");
-					//////////op
-					//5:59aa
-					//	//aa
-					//
-				}
-				else if ((*(memory + 8) & 0x003f) == 2) {
-					fclose(disko);
-				}
-				else if ((memory[8] & 0x003f) == 3) {
-					fseek(disko, SEEK_CUR, -1);
-				}
-				else if ((memory[8] & 0x003f) == 4) {
-					fseek(disko, SEEK_CUR, 1);
-				}
-				else if ((memory[8] & 0x003f) == 5) {
-					*(memory + *(memory + 9)) = fgetwc(disko);
-					fseek(disko, SEEK_CUR, -1);
-				}
-				else if ((memory[8] & 0x003f) == 6) {
-					/**(memory + *(memory + 9)) = fgetwc(disko);*/
-					fputwc(*(memory + *(memory + 9)), disko);
-					fseek(disko, SEEK_CUR, -1);
-				}
-			}
-
-			//¿©±â¿¡¼­ ºÎÅÍ ¿©·¯ ÀåÄ¡¸¦ Ãß°¡ÇÒ ¼ö ÀÖ½À´Ï´Ù.
+		else {
+			continue;
 		}
 	}
-	printf("\n\n");
-	for (int counting = 0; counting < 4096; counting++) {
-		printf("%04x ", memory[counting]);
+	compiler_option = (char**)malloc(sizeof(char*) * i); // ìµœëŒ€ iê°œ ì˜µì…˜ ì €ì¥
+	int option_index = 0;// ì˜µì…˜ ì¸ë±ìŠ¤
+	char* token_ptr = strtok(a, ";");// ì²« ë²ˆì§¸ í† í° ì¶”ì¶œ
+	while (token_ptr != NULL) {// í† í°ì´ NULLì´ ì•„ë‹ ë•Œê¹Œì§€ ë°˜ë³µ
+		compiler_option[option_index] = (char*)malloc(sizeof(char) * (strlen(token_ptr) + 1));// ë©”ëª¨ë¦¬ í• ë‹¹
+		strcpy(compiler_option[option_index], token_ptr);// í† í° ë³µì‚¬
+		option_index++;// ì˜µì…˜ ì¸ë±ìŠ¤ ì¦ê°€
+		token_ptr = strtok(NULL, ";");// ë‹¤ìŒ í† í° ì¶”ì¶œ
 	}
+
+	// ì˜µì…˜ ì²˜ë¦¬
+	// directory, output, type, optimize, debug ë“±
+
+	// ì²˜ë¦¬ ë°˜ë³µë¬¸
+	for (int count = 0; count > i; count++) {
+		// directory ì˜µì…˜ ì²˜ë¦¬
+		if (strncmp(compiler_option[count], "directory=", 10) == 0) {
+			// ë””ë ‰í† ë¦¬ ê²½ë¡œ ì¶”ì¶œ
+			char* directory_path = compiler_option[count] + 10;
+			// ë””ë ‰í† ë¦¬ ì„¤ì • ë¡œì§ êµ¬í˜„
+		}
+		// output ì˜µì…˜ ì²˜ë¦¬
+		else if (strncmp(compiler_option[count], "output=", 7) == 0) {
+			// ì¶œë ¥ ê²½ë¡œ ì¶”ì¶œ
+			char* output_path = compiler_option[count] + 7;
+			// ì¶œë ¥ ê²½ë¡œ ì„¤ì • ë¡œì§ êµ¬í˜„
+		}
+		// type ì˜µì…˜ ì²˜ë¦¬
+		else if (strncmp(compiler_option[count], "type=", 5) == 0) {
+			// íƒ€ì… ì¶”ì¶œ
+			char* type_value = compiler_option[count] + 5;
+			// íƒ€ì… ì„¤ì • ë¡œì§ êµ¬í˜„
+		}
+		// optimize ì˜µì…˜ ì²˜ë¦¬
+		else if (strncmp(compiler_option[count], "optimize=", 9) == 0) {
+			// ìµœì í™” ë ˆë²¨ ì¶”ì¶œ
+			char* optimize_level = compiler_option[count] + 9;
+			// ë¬¸ìì—´ì„ ìˆ«ìë¡œ ë³€í™˜í•˜ê¸°
+			int opt_level = 0;
+			if (strcmp(optimize_level, "none") == 0) {
+				opt_level = 0;
+			}
+			else if (strcmp(optimize_level, "basic") == 0) {
+				opt_level = 1;
+			}
+			else if (strcmp(optimize_level, "full") == 0) {
+				opt_level = 2;
+			}
+
+			// ìµœì í™” ì„¤ì • ë¡œì§ êµ¬í˜„
+		}
+		// debug ì˜µì…˜ ì²˜ë¦¬
+		else if (strncmp(compiler_option[count], "debug=", 6) == 0) {
+			// ë””ë²„ê·¸ ì •ë³´ í¬í•¨ ì—¬ë¶€ ì¶”ì¶œ
+			char* debug_value = compiler_option[count] + 6;
+			int debug_flag = (strcmp(debug_value, "true") == 0) ? 1 : 0;
+			// ë””ë²„ê·¸ ì„¤ì • ë¡œì§ êµ¬í˜„
+		}
+		else{
+			// ì•Œ ìˆ˜ ì—†ëŠ” ì˜µì…˜ ì²˜ë¦¬
+		}
+	}
+	// ë‹¤ìŒ ë‹¨ê³„ë¡œ ì§„í–‰
+
+
+	return 0;
+
 	//
-	return 0;
 }
-//todo: ¹ÙÀÌÆ® ÄÚµå¸¦ ±¸ÇöÇÏ±â
-inline UINT16 cdmb_Command(UINT16* dPoint) {
-	if (memory[*dPoint] == 0x0000) { //push
-		/*
-		PUSH ¿¹¾à¾î
-
-		 ###########
-		 # PUSH¶õ? #
-		 ######################################################################################
-		 # ½ºÅÃ¿¡ °ªÀ» ³Ö´Â °ÍÀ» ¸»ÇÕ´Ï´Ù. º» ¸í·É¾î ¼ÂÀº(´Â) (¸í·É¾î) (¿É¼Ç1) (¿É¼Ç2)ÀÔ´Ï´Ù. #
-		 ######################################################################################
-		*/
-		//s
-		switch (memory[*dPoint + 1]) { // ÇØ´ç (¸í·É¾î)ÀÇ (¿É¼Ç1)ÀÇ °ªÀ» ¹Ş±â
-		case 0x0001: // 1À»(¸¦) ¹Ş¾ÒÀ» °æ¿ì,
-			cdmb_Push(2433, &memory[2], memory_mgr(memory[*dPoint + 2])); // 1¹ø ½ºÅÃ¿¡ PPUSH
-			break;
-		case 0x0002: // 2À»(¸¦) ¹Ş¾ÒÀ» °æ¿ì,
-			cdmb_Push(2689, &memory[3], memory_mgr(memory[*dPoint + 2])); // 2¹ø ½ºÅÃ¿¡ PUSH
-			break;
-		case 0x0003: // 3À»(¸¦) ¹Ş¾ÒÀ» °æ¾î¤Ì
-			cdmb_Push(2945, &memory[4], memory_mgr(memory[*dPoint + 2]));// )
-			break;
-		default:
-			cdmb_Error(0x0100);
-			break;
-		}
-		*dPoint += 3;
-	}
-	//else if (memory[*dPoint] == 0x0100) { //push
-	//	/*
-	//	PUSH ¿¹¾à¾î
-
-	//	 ###########
-	//	 # PUSH¶õ? #
-	//	 ######################################################################################
-	//	 # ½ºÅÃ¿¡ °ªÀ» ³Ö´Â °ÍÀ» ¸»ÇÕ´Ï´Ù. º» ¸í·É¾î ¼ÂÀº(´Â) (¸í·É¾î) (¿É¼Ç1) (¿É¼Ç2)ÀÔ´Ï´Ù. #
-	//	 ######################################################################################
-	//	*/
-	//	//s
-	//	switch (memory[*dPoint + 1]) { // ÇØ´ç (¸í·É¾î)ÀÇ (¿É¼Ç1)ÀÇ °ªÀ» ¹Ş±â
-	//	case 0x0001: // 1À»(¸¦) ¹Ş¾ÒÀ» °æ¿ì,
-	//		cdmb_Push(2433, &memory[2], memory_mgr(memory + *(memory + (*dPoint + 2)))); // 1¹ø ½ºÅÃ¿¡ PPUSH
-	//		break;
-	//	case 0x0002: // 2À»(¸¦) ¹Ş¾ÒÀ» °æ¿ì,
-	//		cdmb_Push(2689, &memory[3], memory_mgr(memory + *(memory + (*dPoint + 2)))); // 2¹ø ½ºÅÃ¿¡ PUSH
-	//		break;
-	//	case 0x0003: // 3À»(¸¦) ¹Ş¾ÒÀ» °æ¾î¤Ì
-	//		cdmb_Push(2945, &memory[4], memory_mgr(memory + *(memory + (*dPoint + 2))));// )
-	//		break;
-	//	default:
-	//		cdmb_Error(0x0100);
-	//		break;
-	//	}
-	//	*dPoint += 3;
-	//}
-	else if (memory[*dPoint] == 0x0001) { //pop
-		/*
-		#######
-		# POP #
-		#######################################################
-		# ÀÌ ¸í·É¾î´Â ½ºÅÃÀÇ ¸¶Áö¸·¿¡ ³Ö¾ú´ø °ªÀ» ÅÍÆ®¸³´Ï´Ù. #
-		#######################################################
-		*/
-		switch (memory[*dPoint + 1]) {
-		case 0x0001:
-			cdmb_Pop(2433, &memory[2]); // 1¹ø ½ºÅÃ ÅÍÆ®¸®±â
-			break;
-		case 0x0002:
-			cdmb_Pop(2689, &memory[3]); // 2¹ø ½ºÅÃ ÅÍÆ®¸®±â
-			break;
-		case 0x0003:
-			cdmb_Pop(2945, &memory[4]); // 3¹ø ½ºÅÃ ÅÍÆ®¸®±â
-			break;
-		default:
-			cdmb_Error(0x0101);
-			break;
-		}
-		*dPoint += 2;
-	}
-	else if (memory[*dPoint] == 0x0002) { //safe
-		/*
-		########
-		# SAFE #
-		################################################################
-		# º» ¸í·É¾î´Â (¿É¼Ç1)¿¡(¼­) ÇØ´çÇÏ´Â ¹øÇãÀÇ ½ºÅÃÀ» ÀúÀåÇÕ´Ï´Ù. #
-		################################################################
-		*/
-		switch (memory[*dPoint + 1]) {
-		case 0x0001:
-			cdmb_Safe(2433, memory[2], memory_mgr(memory[*dPoint + 2]));
-			break;
-		case 0x0002:
-			cdmb_Safe(2689, memory[3], memory_mgr(memory[*dPoint + 2]));
-			break;
-		case 0x0003:
-			cdmb_Safe(2945, memory[4], memory_mgr(memory[*dPoint + 2]));
-			break;
-		default:
-			cdmb_Error(0x0102);
-			break;
-		}
-		//
-		*dPoint += 3;
-	}
-	else if (memory[*dPoint] == 0x0003) { //load
-		switch (memory[*dPoint + 1]) {
-		case 0x0001:
-			cdmb_Load(2433, &memory[2], memory_mgr(memory[*dPoint + 2]));
-			break;
-		case 0x0002:
-			cdmb_Load(2689, &memory[3], memory_mgr(memory[*dPoint + 2]));
-			break;
-		case 0x0003:
-			cdmb_Load(2945, &memory[4], memory_mgr(memory[*dPoint + 2]));
-			break;
-		default:
-			cdmb_Error(0x0103);
-			break;
-		}
-		*dPoint += 3;
-	}
-	else if (memory[*dPoint] == 0x0004) { //echo
-		printf("%04x %04x ", *(memory + *(memory + *dPoint + 1)),*(memory + *dPoint + 1));
-		*dPoint += 2;
-	}
-	else if (memory[*dPoint] == 0x0005) { //output
-		//wprintf(L"%c", memory[*dPoint + 1]);
-		_putwch(memory_mgr(*(memory + *dPoint + 1)));
-		*dPoint += 2;
-	}
-	else if (*(memory + (*dPoint)) == 0x1000) { // add
-		//cdmb_Add();
-		switch (*(memory + *dPoint + 1)) {
-		case 1:
-			cdmb_Add(2433, &memory[2], *(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433, (memory + (*(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433)), *(memory + *dPoint + 3) == 1 ? 2433 : *(memory + *dPoint + 3) == 2 ? 2689 : *(memory + *dPoint + 3) ? 2945 : 2433, (memory + (*(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433)));
-			break;
-		case 2:
-			cdmb_Add(2689, &memory[3], *(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433, (memory + (*(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433)), *(memory + *dPoint + 3) == 1 ? 2433 : *(memory + *dPoint + 3) == 2 ? 2689 : *(memory + *dPoint + 3) ? 2945 : 2433, (memory + (*(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433)));
-			break;
-		case 3:
-			cdmb_Add(2945, &memory[4], *(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433, (memory + (*(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433)), *(memory + *dPoint + 3) == 1 ? 2433 : *(memory + *dPoint + 3) == 2 ? 2689 : *(memory + *dPoint + 3) ? 2945 : 2433, (memory + (*(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433)));
-			break;
-		}
-		*dPoint += 4;
-	}
-	else if (*(memory + (*dPoint)) == 0x1001) { // sub
-		//cdmb_Add();
-		switch (*(memory + *dPoint + 1)) {
-		case 1:
-			cdmb_Sub(2433, &memory[2], *(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433, (memory + (*(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433)), *(memory + *dPoint + 3) == 1 ? 2433 : *(memory + *dPoint + 3) == 2 ? 2689 : *(memory + *dPoint + 3) ? 2945 : 2433, (memory + (*(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433)));
-			break;
-		case 2:
-			cdmb_Sub(2689, &memory[3], *(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433, (memory + (*(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433)), *(memory + *dPoint + 3) == 1 ? 2433 : *(memory + *dPoint + 3) == 2 ? 2689 : *(memory + *dPoint + 3) ? 2945 : 2433, (memory + (*(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433)));
-			break;
-		case 3:
-			cdmb_Sub(2945, &memory[4], *(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433, (memory + (*(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433)), *(memory + *dPoint + 3) == 1 ? 2433 : *(memory + *dPoint + 3) == 2 ? 2689 : *(memory + *dPoint + 3) ? 2945 : 2433, (memory + (*(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433)));
-			break;
-		}
-		*dPoint += 4;
-	}
-	else if (*(memory + (*dPoint)) == 0x1002) { // mul
-		//cdmb_Add();
-		switch (*(memory + *dPoint + 1)) {
-		case 1:
-			cdmb_Mul(2433, &memory[2], *(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433, (memory + (*(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433)), *(memory + *dPoint + 3) == 1 ? 2433 : *(memory + *dPoint + 3) == 2 ? 2689 : *(memory + *dPoint + 3) ? 2945 : 2433, (memory + (*(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433)));
-			break;
-		case 2:
-			cdmb_Mul(2689, &memory[3], *(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433, (memory + (*(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433)), *(memory + *dPoint + 3) == 1 ? 2433 : *(memory + *dPoint + 3) == 2 ? 2689 : *(memory + *dPoint + 3) ? 2945 : 2433, (memory + (*(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433)));
-			break;
-		case 3:
-			cdmb_Mul(2945, &memory[4], *(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433, (memory + (*(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433)), *(memory + *dPoint + 3) == 1 ? 2433 : *(memory + *dPoint + 3) == 2 ? 2689 : *(memory + *dPoint + 3) ? 2945 : 2433, (memory + (*(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433)));
-			break;
-		}
-		*dPoint += 4;
-	}
-	else if (*(memory + (*dPoint)) == 0x1003) { // div
-		//cdmb_Add();
-		switch (*(memory + *dPoint + 1)) {
-		case 1:
-			cdmb_Div(2433, &memory[2], *(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433, (memory + (*(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433)), *(memory + *dPoint + 3) == 1 ? 2433 : *(memory + *dPoint + 3) == 2 ? 2689 : *(memory + *dPoint + 3) ? 2945 : 2433, (memory + (*(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433)));
-			break;
-		case 2:
-			cdmb_Div(2689, &memory[3], *(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433, (memory + (*(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433)), *(memory + *dPoint + 3) == 1 ? 2433 : *(memory + *dPoint + 3) == 2 ? 2689 : *(memory + *dPoint + 3) ? 2945 : 2433, (memory + (*(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433)));
-			break;
-		case 3:
-			cdmb_Div(2945, &memory[4], *(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433, (memory + (*(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433)), *(memory + *dPoint + 3) == 1 ? 2433 : *(memory + *dPoint + 3) == 2 ? 2689 : *(memory + *dPoint + 3) ? 2945 : 2433, (memory + (*(memory + *dPoint + 2) == 1 ? 2433 : *(memory + *dPoint + 2) == 2 ? 2689 : *(memory + *dPoint + 2) ? 2945 : 2433)));
-			break;
-		}
-		*dPoint += 4;
-	}
-	else if (*(memory + *dPoint) == 0x2000) { // jump
-		*dPoint = memory_mgr(*(memory + *dPoint + 1));
-		//
-	}
-	else if (*(memory + *dPoint) == 0x2001) { // njmp
-		switch (*(memory + *dPoint + 1)) {
-		case 1:
-			if (*(memory + 2433 + *(memory + 2)) == 0 || *(memory + 2) == 0) {
-				*dPoint = memory_mgr(*(memory + *dPoint + 2));
-			}
-			break;
-		case 2:
-			if (*(memory + 2689 + *(memory + 3)) == 0 || *(memory + 3) == 0) {
-				*dPoint = memory_mgr(*(memory + *dPoint + 2));
-			}
-			break;
-		case 3:
-			if (*(memory + 2945 + *(memory + 3)) == 0 || *(memory + 3) == 0) {
-				*dPoint = memory_mgr(*(memory + *dPoint + 2));
-			}
-			break;
-		default:
-			cdmb_Error(0x0002);
-		}
-	}
-	else if (*(memory + *dPoint) == 0x2002) { // ujmp
-		switch (*(memory + *dPoint + 1)) {
-		case 1:
-			if (*(memory + 2433 + *(memory + 2)) != 0 || *(memory + 2) != 0) {
-				*dPoint = memory_mgr(*(memory + *dPoint + 2));
-			}
-			break;
-		case 2:
-			if (*(memory + 2689 + *(memory + 3)) != 0 || *(memory + 3) != 0) {
-				*dPoint = memory_mgr(*(memory + *dPoint + 2));
-			}
-			break;
-		case 3:
-			if (*(memory + 2689 + *(memory + 3)) != 0 || *(memory + 3) != 0) {
-				*dPoint = memory_mgr(*(memory + *dPoint + 2));
-			}
-			break;
-		default:
-			cdmb_Error(0x0002);
-		}
-	}
-	else if (*(memory + *dPoint) == 0x2003) { // sjump
-		*(memory + *dPoint + 3) = cdmb_Command((memory + memory_mgr(*(memory + *dPoint + 2))));
-		*dPoint += 4;
-	}
-	else if (memory[*dPoint] == 0xFEFF) {
-		return 1;
-	}
-	else {
-		printf("e: %04x, %04x(%d)", memory[*dPoint], *dPoint, *dPoint);
-		return 1;
-	}
-	//printf("%04x, %04x(%d)", memory[*dPoint], *dPoint, *dPoint);
-	return 0;
-}
-
-inline UINT16 cdmb_Push(UINT16 hPoint, UINT16* hCount, UINT16 _16bit) {
-	*(memory + hPoint + *hCount) = _16bit;
-	*hCount += 1;
-	return 0;
-}
-
-inline UINT16 cdmb_Error(UINT16 rErrorCodes) {
-	memory[1] = rErrorCodes;
-	return 0;
-}
-
-inline UINT16 cdmb_Pop(UINT16 pPoint, UINT16* pCount) {
-	//memory[]
-	*pCount -= 1;
-	return 0;
-}
-
-inline UINT16 cdmb_Safe(UINT16 ePoint, UINT16 eCount, UINT16 ePushTheMemory) { //
-	memory[ePushTheMemory] = memory[ePoint + eCount];
-	return 0;
-}
-inline UINT16 cdmb_Load(UINT16 dPoint, UINT16* dCount, UINT16 dLoadTheMemory) {
-	cdmb_Push(dPoint, dCount, memory[dLoadTheMemory]);
-	return 0;
-}
-
-inline UINT16 cdmb_Add(UINT16 dStack1, v19 dCount1, UINT16 dStack2, v19 dCount2, UINT16 dPushStack, UINT16* dPushCount) {
-	cdmb_Push(dPushStack, dPushCount, *(memory + dStack1 + *dCount1) + *(memory + dStack2 + *dCount2));
-	return 0;
-}
-
-inline UINT16 cdmb_Sub(UINT16 dStack1, v19 dCount1, UINT16 dStack2, v19 dCount2, UINT16 dPushStack, UINT16* dPushCount) {
-	cdmb_Push(dPushStack, dPushCount, *(memory + dStack1 + *dCount1) - *(memory + dStack2 + *dCount2));
-	return 0;
-}
-
-inline UINT16 cdmb_Mul(UINT16 dStack1, v19 dCount1, UINT16 dStack2, v19 dCount2, UINT16 dPushStack, UINT16* dPushCount) {
-	cdmb_Push(dPushStack, dPushCount, *(memory + dStack1 + *dCount1) * *(memory + dStack2 + *dCount2));
-	return 0;
-}
-
-inline UINT16 cdmb_Div(UINT16 dStack1, v19 dCount1, UINT16 dStack2, v19 dCount2, UINT16 dPushStack, UINT16* dPushCount) {
-	cdmb_Push(dPushStack, dPushCount, *(memory + dStack1 + *dCount1) / *(memory + dStack2 + *dCount2) != 0 ? *(memory + dStack2 + *dCount2) : 1);
-	return 0;
-}
-
-//
 
 #endif //NO_BANARY
 #endif
+
+/*  */
+
+// Created by Fuchsua on 2022-10-13 22:23:28.

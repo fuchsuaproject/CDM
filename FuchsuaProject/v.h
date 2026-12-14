@@ -18,6 +18,7 @@
 #include<windows.h>//include "windows.h"
 #include<process.h>
 #include<io.h>
+#include<stdlib.h>
 //#include<Skout.h>
 
 #define clss system("cls")
@@ -53,7 +54,12 @@
 
 // ¦¡¦¢¦£¦¤¦¥¦¦¦§¦¨¦©¦ª¦«
 
-int cdm_ShellMainCode(int eMode);
+// h
+
+char* NextToken(int* crrstr, char* rshptr);
+void cdm_TokeningTest(char** argp);
+
+int cdm_ShellMainCode(char** argp);
 int cdm_DirectoryToChar(char directory[2048][260], char charChar[260]);
 int cdm_CharToDirectory(char charChar[260], char directory[2048][260]);
 int cdm_FindDirectorySize(char directory[2048][260]);
@@ -62,8 +68,16 @@ int cdm_FindStarInStringLast(char string[260]);
 //inr
 int cdm_CdZeomDugae(char string[260]);
 int cdm_baseDir_Func();
+char** cdm_OptionToken(char* input);
+void cdm_Free2DArray(char** array, int size);
+void cdm_TokenTest(char** argp);
 int find_enter(char _strings[2048], int _count);
 inline int yoany();
+unsigned _stdcall Keyupdate_loop(void* arg);
+unsigned _stdcall Keyboard_loop(void* arg);
+unsigned _stdcall Display_loop(void* arg);
+UINT16 QStart(UINT16 QStartSetup, UINT16 QStartOption1, UINT16 QStartOption2, UINT16 QStartOption3, UINT16 QStartOption4);
+UINT16 cdmb_Parsing();
 
 inline int yoany() {
 	FILE* pSetupBatch = fopen("CDMSETUP.BAT", "r");
