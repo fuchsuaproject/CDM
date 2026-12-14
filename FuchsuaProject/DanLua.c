@@ -111,102 +111,84 @@ int current_index_address = 0;
 symbol_t static_symbol[256];
 #define $ ;
 #define rshrsh rshptr[*crrstr+temp_count]
-#define ccc1(a,b) temp_count&&a(b)
+#define ccc1(x) *(rshptr + *crrstr + x)
 #define ccc2 char* temp_str = realloc(NULL, sizeof(char) * temp_count + 1);\
 strncpy_s(temp_str, temp_count+1, &rshptr[*crrstr], temp_count);\
 *crrstr = *crrstr + temp_count;\
 temp_count = 0;\
 return temp_str;
-#define ccc3(a) if (rshrsh == a && !temp_count) {\
-temp_count++;\
-ccc2;\
-}\
-else if (rshrsh == a) {\
-	ccc2;\
-}
+#define ccc3(x) *(rshptr+*crrstr) == x
+#define ccc31(x,y) strncmp(rshptr+*crrstr,x,y)==0
 char* NextToken(int* crrstr, char* rshptr) { // feak
 	int temp_count = 0;
-	//temp_count = *crrstr;
-	int lwzsk = 0;
-	// int is_end = 0;
-	while (5) {
-		// what.dev as
-		if (rshrsh == ' ') {
-			if (temp_count) {
-				//temp_count++;
-			}
-			else {
-				(*crrstr)++;
-				continue;
-			}
-			ccc2;
-		}
-		if ((rshrsh == 'x' && lwzsk) || (rshrsh == 'b' && lwzsk)) {
-			temp_count++;
-			lwzsk = 1;
-			continue;
-		}
-		if (rshrsh == '\0'&&temp_count) {
-			ccc2;
-		}
-		else if (rshrsh == '\0' && !temp_count) {
+	while (1) {
+		if (ccc1(0) == NULL) {
 			return NULL;
 		}
-		if (rshrsh == '_' && lwzsk || ccc1(isalpha, rshrsh) && lwzsk) {// || !ccc1(isalnum, rshrsh) && lwzsk
-			//goto numm;
+		if (ccc1(0) == ' ' || ccc1(0) == '\n' || ccc1(0) == '\t') {
+			(*crrstr)++;
+			continue;
+		}
+		if (ccc1(0) == '_' || isalpha(ccc1(0))) {
+			if (ccc1(temp_count) == '_' || isalnum(ccc1(temp_count))) {
+				temp_count++;
+				continue;
+			}
+			else {
+				//temp_count++;
+				ccc2;
+			}
+		}
+		if (strncmp(rshptr+*crrstr, "0x", 2) == 0) {
+			if (temp_count <= 1) { temp_count += 2; continue; }
+			if (isxdigit(rshrsh)) {
+				temp_count++;
+				continue;
+			}
+			else {
+				//temp_count++;
+				ccc2;
+			}
+		}
+		if (strncmp(&ccc1(0), "0b", 2) == 0) {
+			if (temp_count <= 1) { temp_count += 2; continue; }
+			if (rshrsh == '1' || rshrsh == '0') {
+				temp_count++;
+				continue;
+			}
+			else {
+				//temp_count++;
+				ccc2;
+			}
+		}
+		if (isdigit(ccc1(0))) {
+			if (isdigit(rshrsh)) {
+				temp_count++;
+				continue;
+			}
+			else {
+				//temp_count++;
+				ccc2;
+			}
+		}
+		if (ccc3('+') || ccc3('-') || ccc3(';')) {
+			temp_count++;
 			ccc2;
-			lwzsk = 0;
-			temp_count++;
-			continue; //&& !lwzsk
 		}
-		if (rshrsh == '_'&& !lwzsk || !ccc1(isalpha, rshrsh) && !lwzsk || ccc1(isalnum, rshrsh) && !lwzsk) {
-			temp_count++;
-			continue;
-		}
-		else {//
-			//if (!lwzsk||!(rshrsh>='1'&&rshrsh<='9'&&rshrsh==0)) {
-				//ccc2;
-			//}
-			//continue;
-		}//1 ¤Ç¤Ç¤Ç
-		numm:
-		if (rshrsh >= '1' && rshrsh <= '9' && (temp_count && !lwzsk)) {
-			temp_count++;
-			continue;
-		}
-		if (rshrsh >= '1' && rshrsh <= '9' && (!temp_count || lwzsk)) {
-			temp_count++;
-			lwzsk = 1;
-			continue;
-		}
-		else if (rshrsh == '0') {
-			temp_count++;
-			lwzsk = 1;
-			continue;
-			///(rshrsh == 'x' && lwzsk)
-			if (*(&rshrsh + 1) == 'x'||rshrsh == 'x') {
-				//int a = 0; ;
-				temp_count++;
-				lwzsk = 1;
-				continue;
-			}
-			else if (*(&rshrsh + 1) == 'b' || rshrsh == 'b') {
-				temp_count++;
-				lwzsk = 1;
-				continue;
-			}
+		else if (ccc31("==", 2)||ccc31("~=",2)) {
+			temp_count += 2;
+			ccc2;
 		}
 		else {
-			//ccc2;
-		} // Riam lis gherlamul zu tabriaes kheddies khedausugs.
-		// Quu wtks tist? kalwsei
-		ccc3('+') ccc3('-') int ao = 0;
+			temp_count++;
+			ccc2;
+		}
 	}
 }
 
 void cdm_TokeningTest(char** argp) {
 	int count = 0;
-	char* utst = "0x0 hello123 666aaa _0x abc+def";
+	char* utst = "0x0 hello123 666aaa _0x abc+def==0 0-0";
 	char* ipip = NextToken(&count, utst);
 	printf("%s;", ipip);
 	while (ipip != NULL) {
