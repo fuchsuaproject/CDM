@@ -258,3 +258,6 @@ void cdm_DanLuaMain(char** argp) {
 		}
 	}
 }
+
+// CDM 0.0.6 마일스톤 1 DanLua(Seleneal) 토큰 분리 기능 + 기본 쉘 (0.0.6.0.13)
+// CDM 0.0.6 마일스톤 2 DanLua(Seleneal) 코드 생성 기능
