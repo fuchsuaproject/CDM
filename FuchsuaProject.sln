@@ -8,6 +8,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "솔루션 항목", "솔루션 항목", "{FDC6E12B-C6E3-49A1-A5C0-FA88B37275DC}"
 	ProjectSection(SolutionItems) = preProject
 		readme.md = readme.md
+		test.xml = test.xml
 	EndProjectSection
 EndProject
 Global

@@ -108,6 +108,8 @@ char machine_code[CRRMCHN];
 int current_state[65536];
 int state_stack_address = 0;
 int current_index_address = 0;
+#define STATE_VIEW current_state[state_stack_address]
+#define STATE_PUSH(x) state_stack_address++;STATE_VIEW=x;;
 symbol_t static_symbol[256];
 #define $ ;
 #define rshrsh rshptr[*crrstr+temp_count]
@@ -198,45 +200,64 @@ void cdm_TokeningTest(char** argp) {
 	}
 }
 
-#define ccc4 while(1){\
-	char* token = NextToken(tknptr,line);\
-	if(token == NULL) break;\
-	printf("%s ", token);\
-    free(token);\
+void cdm_DanLua_IfState(char** argp) {
+	
 }
 
-void cdm_DanLuaMain(char** argp) {
-	FILE* file = fopen("test1391.lua", "r");//find("that", argp)
-	char line[1024];
-	fread(line, sizeof(char), 1024, file);
-	int qezep = 0;
-	ccc4;
+void cdm_DanLua_NoneState(char** argp) {
+	
+}
+typedef char basicStr;
+basicStr* Compile_InFile = NULL;
+basicStr* Compile_OutFile = NULL;
+int toMode = 0;
+#define MODE_PE 0
+#define MODE_LET 1
+void cdm_DanLuaMain_InFileName(char** argp, int a) {
+	int lenarg = strlen(argp[a + 1]);
+	Compile_InFile = (*basicStr)malloc(sizeof(*basicStr)*lenarg);
+	strncpy(Compile_InFile, argp[a+1], lenarg);//IJ UJI IJU IUJ JUI
 	return 0;
-	while (1) {
-		char* token = NextToken(tknptr, line);
-		int count = 0;
-		/*while (ift[count].name != NULL) {
-			if (strcmp(token, ift[count].name) == 0) {
-				ift[count].func(argp);
-				break;
-			}
-			count++;
-		}*/
-		if (strcmp(token, "if") == 0) {
-			if (current_state[state_stack_address] == 0) {
-				//+
-				current_state[++state_stack_address] = 2;
+}
+void cdm_DanLuaMain_OutFileName(char** argp, int a) {
+	int lenarg = strlen(argp[a + 1]);
+	Compile_OutFile = (*basicStr)malloc(sizeof(*basicStr) * lenarg);
+	strncpy(Compile_OutFile, argp[a + 1], lenarg);//IJ UJI IJU IUJ JUI
+	return 0;
+}
+void cdm_DanLuaMain_SetMode(char** argp, int a) {
+	int b = cdm_DanLua_ToDigit(argp[a + 1]);
+	return 0;
+}
 
-			}
-			//Field = 2; && !isPostThen()
-		}
-		else if (strcmp(token, "while") == 0) {
-			if (current_state[state_stack_address] == 0) {
-				current_state[++state_stack_address] = 2;
-			}
-		}
-		else if (token[0] == '"') {
-			if (Field == 1) {}
+void toDigit(char* a) {
+	int b = 0; // TODO: 여기 구현
+}
+
+typedef struct cdm_If_Struct_DanLuaMain {
+	void (*FunctionPointer)(char** argp, int a);
+	char* string;
+}cdm_If_Struct_DanLuaMain_t;
+
+cdm_If_Struct_DanLuaMain_t cdm_If_DanLuaMain[] = {
+	{cdm_DanLuaMain_InFileName, "input"},
+	{cdm_DanLuaMain_OutFileName, "output"},
+	{cdm_DanLuaMain_SetMode, "mode"},
+	{NULL, NULL}
+};
+
+
+
+void cdm_DanLuaMain(char** argp) {
+	// 변수 선언
+	int count1 = 0;
+	// while문
+
+	while (1) {
+		int count2 = 0;
+		while (strcmp(argp[1 + (count1 * 2)], cdm_If_DanLuaMain[count2].string) != 0) {
+			cdm_If_DanLuaMain[count2].FunctionPointer(argp, 1+(count1*2));
+			if (cdm_If_DanLuaMain[count2+1].string == NULL) break;
 		}
 	}
 }
