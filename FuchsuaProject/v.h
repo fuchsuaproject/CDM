@@ -60,6 +60,7 @@ char* NextToken(int* crrstr, char* rshptr);
 void cdm_TokeningTest(char** argp);
 
 int toDigit(char* a);
+void cdm_DanLuaMain(char** argp);
 
 int cdm_ShellMainCode(char** argp);
 int cdm_DirectoryToChar(char directory[2048][260], char charChar[260]);

@@ -116,6 +116,9 @@ char* cdm_TokenInString(char* input, char* delimiter, char* exept) {
 		}
 		dinput = sebo;
 	}
+	if(input == NULL) {
+		sebo = NULL;
+	}
 	//volatile __asm("sub rax 4");
 	return dinput;
 }
@@ -173,7 +176,15 @@ void cdm_Free2DArray(char** array, int size) {
 	free(array);
 }
 
-struct cdm_Link cdm_LinkList[] = { {cdm_ShellMainCode, "shell\n"}, {cdm_TokeningTest, "utst\n"},  {NULL, NULL}};
+int cdm_Ln_Bomb(char* LnStr) {
+	//QZ
+	int i = 0;
+	while (LnStr[i] != '\n') { i++; }
+	LnStr[i] = 0;
+	return 0;
+}
+
+struct cdm_Link cdm_LinkList[] = { {cdm_ShellMainCode, "shell"}, {cdm_TokeningTest, "utst"}, {cdm_DanLuaMain, "danlua"}, { NULL, NULL }};
 static inline void cdm_Arg1(char** argp);
 static inline void cdm_Arg0() {
 	char** argp = NULL;
@@ -181,6 +192,7 @@ static inline void cdm_Arg0() {
 	// 보안상 리유로 scanf를 사용하지 않고 fgets나 scanf_s를 련락합니다.
 	char* input = (char*)malloc(260);
 	fgets(input, 260, stdin);
+	cdm_Ln_Bomb(input);
 	if(input != NULL) {
 		argp = cdm_OptionToken(input);
 	}

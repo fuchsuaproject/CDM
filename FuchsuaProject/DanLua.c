@@ -124,7 +124,7 @@ return temp_str;
 char* NextToken(int* crrstr, char* rshptr) { // feak
 	int temp_count = 0;
 	while (1) {
-		if (ccc1(0) == NULL) {
+		if (ccc1(0) == 0) {
 			return NULL;
 		}
 		if (ccc1(0) == ' ' || ccc1(0) == '\n' || ccc1(0) == '\t') {
@@ -198,6 +198,12 @@ void cdm_TokeningTest(char** argp) {
 		printf("%s;", ipip);
 		free(ipip);
 	}
+	count = 0;
+	ipip = NextToken(&count, "655");
+	int ddd = toDigit(ipip);
+	free(ipip);
+	printf("\n%d\n", ddd);
+	system("pause");
 }
 
 void cdm_DanLua_IfState(char** argp) {
@@ -215,23 +221,46 @@ int toMode = 0;
 #define MODE_LET 1
 void cdm_DanLuaMain_InFileName(char** argp, int a) {
 	int lenarg = strlen(argp[a + 1]);
-	Compile_InFile = (*basicStr)malloc(sizeof(*basicStr)*lenarg);
-	strncpy(Compile_InFile, argp[a+1], lenarg);//IJ UJI IJU IUJ JUI
-	return 0;
+	Compile_InFile = (basicStr*)malloc(sizeof(basicStr*)*lenarg);
+	strncpy(Compile_InFile, argp[a+1], lenarg+1);//IJ UJI IJU IUJ JUI
+	//return 0;
 }
 void cdm_DanLuaMain_OutFileName(char** argp, int a) {
 	int lenarg = strlen(argp[a + 1]);
-	Compile_OutFile = (*basicStr)malloc(sizeof(*basicStr) * lenarg);
-	strncpy(Compile_OutFile, argp[a + 1], lenarg);//IJ UJI IJU IUJ JUI
-	return 0;
-}
-void cdm_DanLuaMain_SetMode(char** argp, int a) {
-	int b = cdm_DanLua_ToDigit(argp[a + 1]);
-	return 0;
+	Compile_OutFile = (basicStr*)malloc(sizeof(basicStr*) * lenarg);
+	strncpy(Compile_OutFile, argp[a + 1], lenarg+1);//IJ UJI IJU IUJ JUI
+	//return 0;
 }
 
-void toDigit(char* a) {
+#define cdm_DanLua_ToDigit toDigit
+void cdm_DanLuaMain_SetMode(char** argp, int a) {
+	int b = cdm_DanLua_ToDigit(argp[a + 1]);
+	//return 0;
+}
+
+int toDigit(char* a) {
 	int b = 0; // TODO: 여기 구현
+	int c = 0;
+	int d = 0;
+	int e = 0;
+	int f = 0;
+	int g = 0;
+	while (1) {
+		if (!isdigit(a[b])) {
+			break;
+		}
+		b++;
+		//}
+	}
+	while (c!=b) {
+		//mttw2221
+		if (isdigit(a[c])) {
+			// TODO: 10진법 시프트
+			d = d * 10 + (a[c] - '0');
+		}
+		c++;
+	}
+	return d;
 }
 
 typedef struct cdm_If_Struct_DanLuaMain {
@@ -249,17 +278,24 @@ cdm_If_Struct_DanLuaMain_t cdm_If_DanLuaMain[] = {
 
 
 void cdm_DanLuaMain(char** argp) {
+	//int i = 0;
 	// 변수 선언
 	int count1 = 0;
-	// while문
-
-	while (1) {
-		int count2 = 0;
-		while (strcmp(argp[1 + (count1 * 2)], cdm_If_DanLuaMain[count2].string) != 0) {
-			cdm_If_DanLuaMain[count2].FunctionPointer(argp, 1+(count1*2));
-			if (cdm_If_DanLuaMain[count2+1].string == NULL) break;
-		}
+	// while문1703640
+	while (argp[count1] != NULL) {
+		printf("argp[%d]=%s\n", count1, argp[count1]);
+		count1++;
 	}
+	count1 = 0;
+	int count2 = 0;
+	//luke1028
+	for (count2 = 2; argp[count2] && argp[count2 + 1]; count2 = count2 + 2) {
+		count1 = 0;
+		while (cdm_If_DanLuaMain[count1].string && strcmp(argp[count2], cdm_If_DanLuaMain[count1].string) != 0) count1++;
+		if (cdm_If_DanLuaMain[count1].string) cdm_If_DanLuaMain[count1].FunctionPointer(argp, count2);
+	}
+	printf("<QML><SetInfo input=\"%s\" output=\"%s\" /></QML>", Compile_InFile, Compile_OutFile);
+	system("pause");
 }
 
 // CDM 0.0.6 마일스톤 1 DanLua(Seleneal) 토큰 분리 기능 + 기본 쉘 (0.0.6.0.13)
