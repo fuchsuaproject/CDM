@@ -1,6 +1,6 @@
 #pragma once
 #define CDMVersion "0.0.6"
-#define CDMBuild "0.14"
+#define CDMBuild "0.15"
 
 //tar -cvf "$(SolutionDir)t\CDM.zip" -C "$(OutDir)" .
 
@@ -17,3 +17,5 @@ CDM 0.0.6.0 목표
 마일스톤 4: 기계어
 마일스톤 5: DanLua와 shell과 연결
 */
+
+//행 28:29, (없음)
